@@ -1,0 +1,26 @@
+name: Publish from archive
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download archive
+        run: curl -L --fail -o /tmp/content.zip "https://aka.doubaocdn.com/s/phpEHvKU5d"
+      - name: Extract and commit
+        run: |
+          mkdir -p /tmp/content
+          unzip -o /tmp/content.zip -d /tmp/content
+          cp -a /tmp/content/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish shandao-rally source [skip ci]" || echo "No changes"
+          git push origin HEAD:main
