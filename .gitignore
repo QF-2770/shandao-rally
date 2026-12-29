@@ -1,0 +1,19 @@
+# build outputs
+dist/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.idsig
+*.zip
+
+# local / secrets
+.env
+.env.*
+*.pem
+*.key
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
